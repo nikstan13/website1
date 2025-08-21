@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>METRO Θεσσαλονίκης - Γκαλερί</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .gallery-page-header { padding: 120px 0 40px; text-align:center; background:#f5f5f7; }
+    .gallery-grid { max-width:1200px; margin:0 auto; padding:30px 20px; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+    .gallery-tile { position:relative; overflow:hidden; border-radius:14px; background:#fff; box-shadow:0 4px 16px rgba(0,0,0,.08); border:1px solid rgba(0,0,0,.06); }
+    .gallery-tile img { width:100%; height:220px; object-fit:cover; display:block; transition: transform .3s ease; cursor: zoom-in; }
+    .gallery-tile:hover img { transform: scale(1.03); }
+    .breadcrumb { margin-top:8px; color:#86868b; font-size:.95rem; }
+    .back-link { color:#0071e3; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+    header.simple-nav { position:fixed; top:0; left:0; right:0; background:#fff; border-bottom:1px solid rgba(0,0,0,.08); z-index:1000; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; }
+    header.simple-nav a { color:#1d1d1f; text-decoration:none; font-weight:600; }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 2000; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease; }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    .lightbox .close-btn { position: absolute; top: 16px; right: 20px; background: transparent; border: none; color: #fff; font-size: 32px; cursor: pointer; line-height: 1; }
+    .lightbox .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.15); border: none; color: #fff; font-size: 28px; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+    .lightbox .prev { left: 20px; }
+    .lightbox .next { right: 20px; }
+    @media (max-width: 768px) { .lightbox img { max-width: 94vw; max-height: 80vh; } }
+
+    /* Stacked large images: one per row */
+    .gallery-grid { grid-template-columns: 1fr; max-width: 1100px; gap: 24px; }
+    .gallery-tile img { height: auto; width: 100%; max-height: none; object-fit: contain; }
+  </style>
+</head>
+<body>
+  <header class="simple-nav">
+    <a href="index.html#projects">← Πίσω στα Έργα</a>
+    <a href="index.html">Αρχική</a>
+  </header>
+
+  <section class="gallery-page-header">
+    <h1>Φωτογραφίες από METRO</h1>
+    <p class="breadcrumb">Εικόνες από το έργο του Μετρό Θεσσαλονίκης</p>
+  </section>
+
+  <main class="gallery-grid">
+    <div class="gallery-tile"><img src="images/metro1.jpg" alt="METRO 1"></div>
+    <div class="gallery-tile"><img src="images/metro2.JPG" alt="METRO 2"></div>
+    <div class="gallery-tile"><img src="images/IMGP2468.JPG" alt="METRO 3"></div>
+    <div class="gallery-tile"><img src="images/1%20056.jpg" alt="METRO 4"></div>
+  </main>
+
+  <!-- Lightbox overlay -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="close-btn" aria-label="Κλείσιμο">&times;</button>
+    <button class="nav-btn prev" aria-label="Προηγούμενη">&#10094;</button>
+    <img src="" alt="Προβολή εικόνας" />
+    <button class="nav-btn next" aria-label="Επόμενη">&#10095;</button>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Χριστόπουλος Γιάννης. Όλα τα δικαιώματα διατηρούνται.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const tiles = Array.from(document.querySelectorAll('.gallery-grid img'));
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = lightbox.querySelector('img');
+      const btnClose = lightbox.querySelector('.close-btn');
+      const btnPrev = lightbox.querySelector('.prev');
+      const btnNext = lightbox.querySelector('.next');
+      let current = 0;
+
+      function open(index) {
+        current = index;
+        update();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function update() {
+        const img = tiles[current];
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || 'Εικόνα';
+      }
+
+      function next() { current = (current + 1) % tiles.length; update(); }
+      function prev() { current = (current - 1 + tiles.length) % tiles.length; update(); }
+
+      tiles.forEach((img, i) => {
+        img.addEventListener('click', () => open(i));
+      });
+
+      btnClose.addEventListener('click', close);
+      btnNext.addEventListener('click', (e) => { e.stopPropagation(); next(); });
+      btnPrev.addEventListener('click', (e) => { e.stopPropagation(); prev(); });
+
+      // Close when clicking outside the image
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+      });
+
+      // Keyboard support
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowRight') next();
+        if (e.key === 'ArrowLeft') prev();
+      });
+    })();
+  </script>
+</body>
+</html>

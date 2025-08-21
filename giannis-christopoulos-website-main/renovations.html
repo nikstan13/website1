@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ανακαινίσεις - Γκαλερί</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .gallery-page-header { padding: 120px 0 40px; text-align:center; background:#f5f5f7; }
+    .gallery-grid { max-width:1200px; margin:0 auto; padding:30px 20px; display:grid; grid-template-columns: 1fr; gap:24px; }
+    .gallery-tile { position:relative; overflow:hidden; border-radius:14px; background:#fff; box-shadow:0 4px 16px rgba(0,0,0,.08); border:1px solid rgba(0,0,0,.06); }
+    .gallery-tile img { width:100%; height:auto; max-height:none; object-fit:contain; display:block; transition: transform .3s ease; }
+    .gallery-tile:hover img { transform: scale(1.03); }
+    .breadcrumb { margin-top:8px; color:#86868b; font-size:.95rem; }
+    .back-link { color:#0071e3; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+    header.simple-nav { position:fixed; top:0; left:0; right:0; background:#fff; border-bottom:1px solid rgba(0,0,0,.08); z-index:1000; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; }
+    header.simple-nav a { color:#1d1d1f; text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+  <header class="simple-nav">
+    <a href="index.html#projects">← Πίσω στα Έργα</a>
+    <a href="index.html">Αρχική</a>
+  </header>
+
+  <section class="gallery-page-header">
+    <h1>Φωτογραφίες από Ανακαινίσεις</h1>
+    <p class="breadcrumb">Ενδεικτικές εργασίες ανακαίνισης</p>
+  </section>
+
+  <main class="gallery-grid">
+    <div class="gallery-tile"><img src="images/anakenisi1.jpg" alt="Ανακαίνιση 1"></div>
+    <div class="gallery-tile"><img src="images/anakenisi2.jpg" alt="Ανακαίνιση 2"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2024 Χριστόπουλος Γιάννης. Όλα τα δικαιώματα διατηρούνται.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
